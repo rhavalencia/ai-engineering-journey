@@ -4,12 +4,30 @@ import os
 
 def get_customer_name():
     """Return the customer's name."""
-    return input("Enter customer name: ").strip()
+    customer_name = input("Enter customer name: ").strip()
 
+    while not customer_name:
+        print("Customer name cannot be empty.")
+        customer_name = input("Enter customer name: ").strip()
+    
+    return customer_name
 
 def get_customer_email():
-    """Return the customer's email."""
-    return input("Enter customer email: ").strip()
+    """Return a valid customer email."""
+
+    while True:
+        customer_email = input(
+            "Enter customer email: "
+        ).strip().lower()
+
+        if (
+            "@" in customer_email
+            and customer_email.find(".") > customer_email.find("@")
+            and " " not in customer_email
+        ):
+            return customer_email
+
+        print("Invalid email. Please try again.")
 
 
 def get_customer_age():
