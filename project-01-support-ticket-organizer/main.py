@@ -19,7 +19,7 @@ def get_customer_age():
             age_input = input("Enter customer age: ").strip()
             customer_age = int(age_input)
 
-            if customer_age < 0:
+            if customer_age <= 0:
                 print("Age must be a positive number.")
                 continue
 
@@ -87,20 +87,24 @@ def save_ticket_to_csv(
     customer_age,
     account_status,
     customer_message,
-    ticket_category
+    ticket_category,
+    file_path="data/support_tickets.csv"
 ):
     """Save ticket information to a CSV file."""
 
-    os.makedirs("data", exist_ok=True)
+    directory = os.path.dirname(file_path)
 
-    file_path = "data/support_tickets.csv"
+    if directory:
+        os.makedirs(directory, exist_ok=True)
 
-    file_exists = os.path.exists(file_path)
+    file_exists = (
+        os.path.exists(file_path)
+        and os.path.getsize(file_path) > 0
+    )
 
     account_status_text = "Active" if account_status else "Inactive"
 
     with open(file_path, "a", newline="", encoding="utf-8") as file:
-
         writer = csv.writer(file)
 
         if not file_exists:
@@ -122,8 +126,7 @@ def save_ticket_to_csv(
             ticket_category
         ])
 
-    print("\nTicket saved successfully!")
-    
+    print("\nTicket saved successfully!")    
         
 def main():
     """Main program entry point."""

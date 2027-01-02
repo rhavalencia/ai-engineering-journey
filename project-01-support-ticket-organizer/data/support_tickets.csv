@@ -1,2 +1,4 @@
 customer_name,customer_email,customer_age,account_status,customer_message,ticket_category
-Rhavee,rhv@email.com,21,Active,Order delayed,Order Inquiry
+Rhavee,rhavee@email.com,21,Active,Cannot Login,Account Access
+John,john@email.com,30,Inactive,Payment not working,Payment Issue
+Maria,maria@email.com,40,Active,delayed delivery,Order Inquiry
