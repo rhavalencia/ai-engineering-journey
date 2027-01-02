@@ -3,8 +3,8 @@ import csv
 import tempfile
 import os
 
-
-from main import classify_ticket, save_ticket_to_csv
+from unittest.mock import patch
+from main import classify_ticket, save_ticket_to_csv, get_customer_age
 
 
 class TestTicketClassification(unittest.TestCase):
@@ -120,6 +120,31 @@ class TestTicketPersistence(unittest.TestCase):
     
     def tearDown(self):
         os.remove(self.file_path)
+
+
+class TestCustomerAge(unittest.TestCase):
+
+    @patch("builtins.input", side_effect=["17", "21"])
+    def test_rejects_underage_then_accepts_valid_age(self, mock_input):
+        age = get_customer_age()
+
+        self.assertEqual(age, 21)
+        self.assertEqual(mock_input.call_count, 2)
+
+
+    @patch("builtins.input", side_effect=["abc", "21.5", "-5", "0", "21"])
+    def test_handles_invalid_inputs(self, mock_input):
+        age = get_customer_age()
+
+        self.assertEqual(age, 21)
+        self.assertEqual(mock_input.call_count, 5)
+
+    @patch("builtins.input", return_value="18")
+    def test_accepts_minimum_age(self, mock_input):
+        age = get_customer_age()
+
+        self.assertEqual(age, 18)
+        mock_input.assert_called_once()
 
 
 if __name__ == "__main__":

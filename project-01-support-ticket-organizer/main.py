@@ -40,6 +40,10 @@ def get_customer_age():
             if customer_age <= 0:
                 print("Age must be a positive number.")
                 continue
+            
+            if customer_age < 18:
+                print("Age must be at least 18.")
+                continue
 
             return customer_age
 
@@ -64,7 +68,13 @@ def get_account_status():
 
 def get_customer_message():
     """Return the customer's message."""
-    return input("Enter customer message: ").strip()
+    customer_message = input("Enter customer message: ").strip()
+        
+    while not customer_message:
+        print("Customer message cannot be empty.")
+        customer_message = input("Enter customer message: ").strip()
+
+    return customer_message
 
 
 def classify_ticket(message):
