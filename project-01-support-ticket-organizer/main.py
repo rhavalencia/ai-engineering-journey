@@ -1,3 +1,7 @@
+import csv
+import os
+
+
 def get_customer_name():
     """Return the customer's name."""
     return input("Enter customer name: ").strip()
@@ -77,6 +81,50 @@ def display_customer_info(name, email, age, account_status,
     print("Ticket Category:", ticket_category)
 
 
+def save_ticket_to_csv(
+    customer_name,
+    customer_email,
+    customer_age,
+    account_status,
+    customer_message,
+    ticket_category
+):
+    """Save ticket information to a CSV file."""
+
+    os.makedirs("data", exist_ok=True)
+
+    file_path = "data/support_tickets.csv"
+
+    file_exists = os.path.exists(file_path)
+
+    account_status_text = "Active" if account_status else "Inactive"
+
+    with open(file_path, "a", newline="", encoding="utf-8") as file:
+
+        writer = csv.writer(file)
+
+        if not file_exists:
+            writer.writerow([
+                "customer_name",
+                "customer_email",
+                "customer_age",
+                "account_status",
+                "customer_message",
+                "ticket_category"
+            ])
+
+        writer.writerow([
+            customer_name,
+            customer_email,
+            customer_age,
+            account_status_text,
+            customer_message,
+            ticket_category
+        ])
+
+    print("\nTicket saved successfully!")
+    
+        
 def main():
     """Main program entry point."""
     print("SMART SUPPORT TICKET ORGANIZER")
@@ -97,6 +145,14 @@ def main():
         ticket_category
     )
 
-
+    save_ticket_to_csv(
+        customer_name,
+        customer_email,
+        customer_age,
+        account_status,
+        customer_message,
+        ticket_category
+    )
+    
 if __name__ == "__main__":
     main()
